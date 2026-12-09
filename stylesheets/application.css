@@ -207,6 +207,7 @@ html.corporate-modern-ready :focus-visible {
 }
 
 #quick-search #q,
+
 #project-jump .drdn-trigger {
   box-sizing: border-box;
   block-size: var(--corporate-control-height);
@@ -654,6 +655,44 @@ a.button:focus,
   border-color: var(--wisag-blau);
   background: rgba(0, 124, 195, 0.08);
   color: var(--wisag-blau);
+}
+
+/* "..."-Dropdown in .contextual sauber als vertikales Menü darstellen */
+.contextual .drdn-content {
+  inset-block-start: calc(100% + 6px);
+  padding: 6px;
+  border: 1px solid var(--corporate-border);
+  border-radius: 12px;
+  background: var(--corporate-surface);
+  box-shadow: var(--corporate-shadow);
+}
+
+.contextual .drdn-items {
+  display: flex;
+  flex-direction: column;   /* Untereinander (oder "row" + width: max-content auf .drdn-content, falls nebeneinander gewünscht) */
+  gap: 2px;
+  min-inline-size: 190px;
+  padding: 0;
+}
+
+.contextual .drdn-items > a.icon,
+.contextual .drdn-items > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin: 0;                /* Entfernt das margin: 0 0 6px 5px der Pill-Buttons */
+  padding: 6px 10px;
+  border: 0;                /* Entfernt den doppelten Pill-Rahmen im Menü */
+  border-radius: 8px;
+  background: transparent;
+}
+
+.contextual .drdn-items > a.icon:hover,
+.contextual .drdn-items > a:hover {
+  border: 0;
+  background: var(--corporate-soft);
+  color: var(--corporate-primary);
 }
 
 body.controller-issues.action-show #content > .contextual {
